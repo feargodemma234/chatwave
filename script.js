@@ -1,13 +1,17 @@
 // --- GOOGLE SHEETS CONFIG ---
-const PRODUCTS_ID = '1VOs1jvUKKfRarBqgM_U7bBOmTeGCNU-gON4f6X4lPcU'; 
+// 1. PRODUCTS SHEET (Digital Collection) - CORRECTED ID
+const PRODUCTS_ID = '19W33pFurvp8OHdVYSzcBsH2xjML6p5PStGCZeUblIsM'; 
 const PRODUCTS_URL = `https://docs.google.com/spreadsheets/d/${PRODUCTS_ID}/export?format=csv`;
 
-const PORTFOLIO_ID = '1VOs1jvUKKfRarBqgM_U7bBOmTeGCNU-gON4f6X4lPcU'; 
+// 2. PORTFOLIO SHEET (Designs & Samples) - CORRECTED ID
+const PORTFOLIO_ID = '1VOs1jvUKKfRarBqgM_U7bBOmTeGCNU-gON4f6X4lPcU';
 const PORTFOLIO_URL = `https://docs.google.com/spreadsheets/d/${PORTFOLIO_ID}/export?format=csv`;
 
+// 3. ACCOUNTS SHEET (Social Media Marketplace)
 const ACCOUNTS_ID = '1hp1OYytQHVbS9E0PlHlXAxDZpv0kBgYQ3RtPMb1cVOc'; 
 const ACCOUNTS_URL = `https://docs.google.com/spreadsheets/d/${ACCOUNTS_ID}/export?format=csv`;
 
+// 4. SETTINGS SHEET (Video Background)
 const SETTINGS_ID = '1LufDdJ5n-nWTMIwEhxTSBddlHaO-ykVCssOQ47XHuSU';
 const SETTINGS_URL = `https://docs.google.com/spreadsheets/d/${SETTINGS_ID}/gviz/tq?tqx=out:csv&sheet=SiteSettings`;
 
@@ -161,6 +165,7 @@ async function loadProducts() {
         Papa.parse(csvText, {
             header: true, skipEmptyLines: true, transformHeader: h => h.trim().toLowerCase(),
             complete: function(results) {
+                // Filters out expired products, but allows products with no expiry date
                 const today = new Date(); today.setHours(0,0,0,0);
                 const activeProducts = results.data.filter(p => {
                     if (!p.expiry || p.expiry.trim() === '') return true;
