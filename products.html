@@ -67,7 +67,25 @@
         .page-header h1 { font-size: clamp(3rem, 6vw, 5rem); margin-bottom: 20px; text-transform: uppercase; }
         .page-header p { color: var(--text-muted); font-size: 1.2rem; max-width: 600px; margin: 0 auto; font-weight: 500; }
 
-        /* --- NEW: TAB SWITCHER --- */
+        /* --- NEW SEARCH BAR --- */
+        .search-wrap { padding: 0 5% 30px; display: flex; justify-content: center; }
+        .search-container { position: relative; width: 100%; max-width: 600px; }
+        .search-container i { position: absolute; left: 20px; top: 50%; transform: translateY(-50%); color: var(--cyan); font-size: 1.1rem; }
+        .search-container input {
+            width: 100%; padding: 18px 20px 18px 55px; border-radius: 50px;
+            background: var(--bg-card); border: 1px solid var(--border);
+            color: var(--text-main); font-family: var(--font-body); font-size: 1rem;
+            outline: none; transition: var(--transition);
+            backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .search-container input:focus {
+            border-color: var(--cyan);
+            background: rgba(18, 20, 27, 0.9);
+            box-shadow: 0 0 20px rgba(54, 217, 255, 0.2);
+        }
+
+        /* --- TAB SWITCHER --- */
         .tab-container { display: flex; justify-content: center; gap: 15px; padding: 0 5% 50px; }
         .tab-btn {
             padding: 14px 40px; border-radius: 50px; background: var(--bg-card);
@@ -82,7 +100,7 @@
         }
         .tab-btn:hover:not(.active) { border-color: var(--cyan); color: var(--text-main); }
 
-        /* Sections (Hidden by default) */
+        /* Sections */
         #works-section { display: block; padding: 0 5% 100px; }
         #shop-section { display: none; padding: 0 5% 120px; }
         
@@ -174,6 +192,14 @@
         <p>From bespoke logo designs and AI visuals to ready-to-use digital products, see everything NEXORA STUDIOS creates.</p>
     </header>
 
+    <!-- SEARCH BAR -->
+    <div class="search-wrap reveal">
+        <div class="search-container">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="searchInput" placeholder="Search our work or products...">
+        </div>
+    </div>
+
     <!-- TAB SWITCHER -->
     <div class="tab-container reveal">
         <button class="tab-btn active" id="tab-works">WORKS</button>
@@ -190,7 +216,7 @@
     <!-- SHOP SECTION (Hidden by default) -->
     <section class="marketplace" id="shop-section">
         <div class="product-grid" id="product-grid">
-            <!-- Skeletons (Inserted by JS later) -->
+            <!-- Skeletons -->
         </div>
     </section>
 
