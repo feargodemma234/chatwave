@@ -23,7 +23,6 @@
         html { scroll-behavior: smooth; }
         body { background-color: var(--bg-fallback); color: var(--text-main); font-family: var(--font-body); line-height: 1.6; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
         
-        /* Live Background */
         #bg-video { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; object-fit: cover; z-index: -2; opacity: 1; background-color: var(--bg-fallback); }
         .video-overlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(8, 9, 13, 0.65); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); z-index: -1; pointer-events: none; }
         
@@ -33,7 +32,6 @@
         .section-label { font-family: var(--font-heading); font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase; color: var(--cyan); margin-bottom: 24px; display: flex; align-items: center; gap: 12px; font-weight: 700; }
         .section-label::before { content: ''; width: 24px; height: 1px; background: var(--cyan); }
         
-        /* Navbar */
         .navbar { position: fixed; top: 0; left: 0; width: 100%; padding: 24px 5%; display: flex; justify-content: space-between; align-items: center; z-index: 1000; transition: var(--transition); background: transparent; border-bottom: 1px solid transparent; }
         .navbar.scrolled { background: rgba(8, 9, 13, 0.85); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border-bottom: 1px solid var(--border); padding: 16px 5%; }
         .logo { font-family: var(--font-heading); font-size: 1.4rem; letter-spacing: -0.5px; font-weight: 700; color: var(--text-main); text-decoration: none; }
@@ -45,8 +43,7 @@
         .nav-cta:hover { background: var(--violet); color: #FFF; box-shadow: 0 0 20px rgba(139, 92, 246, 0.3); }
         .mobile-menu-btn { display: block; color: var(--text-main); font-size: 1.5rem; cursor: pointer; background: none; border: none; padding: 10px; }
 
-        /* Mobile Menu */
-        .mobile-menu { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(5, 5, 8, 0.85); backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px); z-index: 1001; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 0 10%; opacity: 0; pointer-events: none; transition: opacity 0.4s ease; }
+        .mobile-menu { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(5, 5, 8, 0.95); backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px); z-index: 1001; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 0 10%; opacity: 0; pointer-events: none; transition: opacity 0.4s ease; }
         .mobile-menu.active { opacity: 1; pointer-events: all; }
         .close-menu { position: absolute; top: 30px; right: 10%; font-size: 2rem; color: var(--text-main); cursor: pointer; background: rgba(255,255,255,0.1); border: 1px solid var(--border); width: 50px; height: 50px; border-radius: 50%; display: flex; justify-content: center; align-items: center; transition: var(--transition); }
         .close-menu:hover { background: var(--violet); transform: rotate(90deg); }
@@ -63,13 +60,11 @@
         .mobile-cta { display: inline-flex; padding: 16px 32px; background: var(--text-main); color: #08090D; text-decoration: none; font-weight: 700; font-size: 0.9rem; border-radius: 4px; opacity: 0; transform: translateY(30px); transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
         .mobile-menu.active .mobile-cta { opacity: 1; transform: translateY(0); transition-delay: 0.7s; }
 
-        /* Marketplace */
         .marketplace { padding: 160px 5% 120px; min-height: 100vh; }
         .marketplace-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 60px; flex-wrap: wrap; gap: 24px; }
         .marketplace-header h2 { font-size: clamp(2.5rem, 5vw, 4rem); }
         
         .product-grid { display: grid; grid-template-columns: 1fr; gap: 30px; }
-        
         .product-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; transition: var(--transition); display: flex; flex-direction: column; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
         .product-card:hover { border-color: rgba(139, 92, 246, 0.4); transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5); }
         .product-image-wrapper { width: 100%; height: 240px; overflow: hidden; border-bottom: 1px solid var(--border); position: relative; }
@@ -91,31 +86,22 @@
         .shimmer { animation: shimmer 1.5s infinite linear; background: linear-gradient(90deg, rgba(255,255,255,0.03) 25%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0.03) 75%); background-size: 200% 100%; }
         @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
 
-        /* Trust & Disclaimer Section */
         .trust-section { margin-top: 80px; padding: 60px 5%; background: var(--bg-card); border-radius: 20px; border: 1px solid var(--border); backdrop-filter: blur(10px); }
         .trust-grid { display: grid; grid-template-columns: 1fr; gap: 40px; margin-top: 40px; }
         .trust-item { display: flex; flex-direction: column; gap: 15px; }
         .trust-item h4 { font-size: 1.2rem; color: var(--cyan); }
         .trust-item p { color: var(--text-muted); font-size: 0.95rem; }
         
-        /* Disclaimer Alert Box */
         .disclaimer-box {
-            margin-top: 40px;
-            padding: 30px;
-            background: rgba(239, 68, 68, 0.05);
-            border: 1px solid rgba(239, 68, 68, 0.3);
-            border-left: 4px solid #EF4444;
-            border-radius: 8px;
-            display: flex;
-            gap: 20px;
-            align-items: flex-start;
+            margin-top: 40px; padding: 30px; background: rgba(239, 68, 68, 0.05);
+            border: 1px solid rgba(239, 68, 68, 0.3); border-left: 4px solid #EF4444;
+            border-radius: 8px; display: flex; gap: 20px; align-items: flex-start;
         }
         .disclaimer-box i { color: #EF4444; font-size: 1.5rem; margin-top: 2px; }
         .disclaimer-box h4 { color: #EF4444; margin-bottom: 8px; font-size: 1.1rem; }
         .disclaimer-box p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; margin: 0; }
 
-        /* Footer */
-        .footer { padding: 80px 5% 40px; background: rgba(8, 9, 13, 0.9); border-top: 1px solid var(--border); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+        .footer { padding: 80px 5% 40px; background: rgba(8, 9, 13, 0.9); border-top: 1px solid var(--border); backdrop-filter: blur(10px); }
         .footer-grid { display: grid; grid-template-columns: 1fr; gap: 48px; margin-bottom: 60px; }
         .footer-brand h3 { font-family: var(--font-heading); font-size: 1.8rem; margin-bottom: 16px; }
         .footer-brand p { color: var(--text-muted); font-size: 0.9rem; max-width: 300px; font-weight: 500; }
@@ -215,7 +201,6 @@
                 <h4>Navigation</h4>
                 <ul>
                     <li><a href="index.html">Home</a></li>
-                    <li><a href="index.html#about">About</a></li>
                     <li><a href="index.html#services">Services</a></li>
                     <li><a href="products.html">Work & Shop</a></li>
                     <li><a href="accounts.html">Accounts</a></li>
