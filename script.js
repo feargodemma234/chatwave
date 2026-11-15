@@ -5,6 +5,7 @@ const PRODUCTS_URL = `https://docs.google.com/spreadsheets/d/${PRODUCTS_ID}/expo
 const PORTFOLIO_ID = '1VOs1jvUKKfRarBqgM_U7bBOmTeGCNU-gON4f6X4lPcU';
 const PORTFOLIO_URL = `https://docs.google.com/spreadsheets/d/${PORTFOLIO_ID}/export?format=csv`;
 
+// ACCOUNTS SHEET - Updated ID
 const ACCOUNTS_ID = '1hp1OYytQHVbS9E0PlHlXAxDZpv0kBgYQ3RtPMb1cVOc'; 
 const ACCOUNTS_URL = `https://docs.google.com/spreadsheets/d/${ACCOUNTS_ID}/export?format=csv`;
 
@@ -159,6 +160,72 @@ async function loadProducts() {
     }
 }
 
+// --- LOAD ACCOUNTS ---
+async function loadAccounts() {
+    const grid = document.getElementById('account-grid');
+    if (!grid) return; 
+
+    grid.innerHTML = '<p style="color: var(--text-muted); text-align: center; width: 100%; grid-column: 1/-1;">Loading accounts...</p>';
+
+    try {
+        const response = await fetch(ACCOUNTS_URL);
+        if (!response.ok) throw new Error(`Make sure your Accounts sheet is public.`);
+        const csvText = await response.text();
+
+        Papa.parse(csvText, {
+            header: true, skipEmptyLines: true, transformHeader: h => h.trim().toLowerCase(),
+            complete: function(results) {
+                grid.innerHTML = ''; 
+
+                if (results.data.length === 0) {
+                    grid.innerHTML = '<p style="color: var(--text-muted); text-align: center; width: 100%; grid-column: 1/-1;">No accounts available right now.</p>';
+                    return;
+                }
+
+                results.data.forEach((account, index) => {
+                    let selarLink = account['selar_link'] ? account['selar_link'].trim() : '#';
+                    const checkoutLink = selarLink.includes('?') ? selarLink + '&add_to_cart=1' : selarLink + '?add_to_cart=1';
+                    const rawPrice = account['price_usd'];
+                    const formattedPrice = rawPrice && rawPrice.trim() !== '' ? `$${rawPrice}` : 'Free';
+                    let imgUrl = getDriveDirectLink(account.image ? account.image.trim() : '') || FALLBACK_IMG;
+
+                    let icon = '<i class="fa-solid fa-globe"></i>';
+                    const platform = (account.platform || '').toLowerCase();
+                    if (platform.includes('insta')) icon = '<i class="fa-brands fa-instagram"></i>';
+                    if (platform.includes('tiktok')) icon = '<i class="fa-brands fa-tiktok"></i>';
+                    if (platform.includes('twitter') || platform.includes('x')) icon = '<i class="fa-brands fa-x-twitter"></i>';
+                    if (platform.includes('youtube')) icon = '<i class="fa-brands fa-youtube"></i>';
+
+                    const card = document.createElement('div');
+                    card.className = 'product-card reveal';
+                    card.style.transitionDelay = `${index * 0.1}s`; 
+                    card.innerHTML = `
+                        <div class="product-image-wrapper">
+                            <img src="${imgUrl}" alt="${account.handle}" class="product-image" onerror="this.src='${FALLBACK_IMG}'">
+                            <div style="position: absolute; top: 15px; right: 15px; background: rgba(0,0,0,0.6); padding: 8px; border-radius: 50%; color: var(--cyan); font-size: 1.2rem; backdrop-filter: blur(5px);">
+                                ${icon}
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h3>${account.handle || 'Unknown Handle'}</h3>
+                            <p><strong>Niche:</strong> ${account.niche || 'N/A'}<br><strong>Followers:</strong> ${account.followers || 'N/A'}</p>
+                            <div class="product-meta">
+                                <span class="product-price">${formattedPrice}</span>
+                                <span class="product-category">${account.platform || 'Account'}</span>
+                            </div>
+                            <a href="${checkoutLink}" target="_blank" class="btn-buy">BUY ACCOUNT <i class="fa-solid fa-cart-shopping"></i></a>
+                        </div>
+                    `;
+                    grid.appendChild(card);
+                    observer.observe(card);
+                });
+            }
+        });
+    } catch (error) {
+        grid.innerHTML = `<div style="grid-column: 1/-1; padding: 30px; background: rgba(255,0,0,0.1); border: 1px solid red; border-radius: 10px; text-align: center; color: red;"><h3>Failed to load accounts</h3><p>${error.message}</p></div>`;
+    }
+}
+
 // --- RENDER PORTFOLIO ---
 function renderPortfolio(data) {
     const grid = document.getElementById('portfolio-grid');
@@ -277,3 +344,4 @@ if (projectForm) {
 loadSiteSettings();
 loadPortfolio();
 loadProducts();
+loadAccounts();
