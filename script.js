@@ -1,17 +1,13 @@
 // --- GOOGLE SHEETS CONFIG ---
-// 1. PRODUCTS SHEET (Digital Collection)
-const PRODUCTS_ID = '19W33pFurvp8OHdVYSzcBsH2xjML6p5PStGCZeUblIsM'; 
+const PRODUCTS_ID = '1VOs1jvUKKfRarBqgM_U7bBOmTeGCNU-gON4f6X4lPcU'; 
 const PRODUCTS_URL = `https://docs.google.com/spreadsheets/d/${PRODUCTS_ID}/export?format=csv`;
 
-// 2. PORTFOLIO SHEET (Designs & Samples) - UPDATED
-const PORTFOLIO_ID = '1VOs1jvUKKfRarBqgM_U7bBOmTeGCNU-gON4f6X4lPcU';
+const PORTFOLIO_ID = '1VOs1jvUKKfRarBqgM_U7bBOmTeGCNU-gON4f6X4lPcU'; 
 const PORTFOLIO_URL = `https://docs.google.com/spreadsheets/d/${PORTFOLIO_ID}/export?format=csv`;
 
-// 3. ACCOUNTS SHEET (Social Media Marketplace)
 const ACCOUNTS_ID = '1hp1OYytQHVbS9E0PlHlXAxDZpv0kBgYQ3RtPMb1cVOc'; 
 const ACCOUNTS_URL = `https://docs.google.com/spreadsheets/d/${ACCOUNTS_ID}/export?format=csv`;
 
-// 4. SETTINGS SHEET (Video Background)
 const SETTINGS_ID = '1LufDdJ5n-nWTMIwEhxTSBddlHaO-ykVCssOQ47XHuSU';
 const SETTINGS_URL = `https://docs.google.com/spreadsheets/d/${SETTINGS_ID}/gviz/tq?tqx=out:csv&sheet=SiteSettings`;
 
@@ -23,10 +19,30 @@ const mobileMenu = document.getElementById('mobileMenu');
 const mobileLinks = document.querySelectorAll('.mobile-link');
 const projectForm = document.getElementById('projectForm');
 
-// --- AUTO UPDATE YEAR ---
-if(document.getElementById('year')) {
-    document.getElementById('year').textContent = new Date().getFullYear();
+// --- TAB SWITCHING LOGIC ---
+const tabWorks = document.getElementById('tab-works');
+const tabShop = document.getElementById('tab-shop');
+const worksSection = document.getElementById('works-section');
+const shopSection = document.getElementById('shop-section');
+
+if (tabWorks && tabShop) {
+    tabWorks.addEventListener('click', () => {
+        tabWorks.classList.add('active');
+        tabShop.classList.remove('active');
+        worksSection.style.display = 'block';
+        shopSection.style.display = 'none';
+    });
+
+    tabShop.addEventListener('click', () => {
+        tabShop.classList.add('active');
+        tabWorks.classList.remove('active');
+        shopSection.style.display = 'block';
+        worksSection.style.display = 'none';
+    });
 }
+
+// --- AUTO UPDATE YEAR ---
+if(document.getElementById('year')) document.getElementById('year').textContent = new Date().getFullYear();
 
 // --- NAVBAR SCROLL EFFECT ---
 if (navbar) {
@@ -39,13 +55,8 @@ if (navbar) {
 // --- MOBILE MENU ---
 if (menuBtn) {
     function toggleMenu(open) {
-        if (open) {
-            mobileMenu.classList.add('active');
-            document.body.style.overflow = 'hidden';
-        } else {
-            mobileMenu.classList.remove('active');
-            document.body.style.overflow = '';
-        }
+        if (open) { mobileMenu.classList.add('active'); document.body.style.overflow = 'hidden'; }
+        else { mobileMenu.classList.remove('active'); document.body.style.overflow = ''; }
     }
     menuBtn.addEventListener('click', () => toggleMenu(true));
     closeMenu.addEventListener('click', () => toggleMenu(false));
@@ -56,28 +67,31 @@ if (menuBtn) {
 const observerOptions = { root: null, rootMargin: '0px', threshold: 0.1 };
 const observer = new IntersectionObserver((entries, observer) => {
     entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('active');
-            observer.unobserve(entry.target); 
-        }
+        if (entry.isIntersecting) { entry.target.classList.add('active'); observer.unobserve(entry.target); }
     });
 }, observerOptions);
 document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-// --- 1. LOAD SITE SETTINGS (BACKGROUND VIDEO) ---
+// --- HELPER: GOOGLE DRIVE IMAGE CONVERTER ---
+function getDriveDirectLink(url) {
+    if (!url || !url.includes('drive.google.com')) return url;
+    const match = url.match(/(?:file\/d\/|id=)([a-zA-Z0-9_-]+)/);
+    return match && match[1] ? `https://drive.google.com/uc?export=view&id=${match[1]}` : url;
+}
+const FALLBACK_IMG = 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=2564&auto=format&fit=crop';
+
+// --- LOAD SETTINGS ---
 async function loadSiteSettings() {
     try {
         const response = await fetch(SETTINGS_URL);
         if (!response.ok) return; 
         const csvText = await response.text();
-        
         Papa.parse(csvText, {
             header: true, skipEmptyLines: true,
             complete: function(results) {
                 const videoSource = document.getElementById('bg-video-source');
                 const videoTag = document.getElementById('bg-video');
                 if (!videoSource || !videoTag) return;
-
                 results.data.forEach(row => {
                     if (row.key && row.key.trim().toLowerCase() === 'background_video' && row.value) {
                         videoSource.src = row.value.trim();
@@ -89,15 +103,7 @@ async function loadSiteSettings() {
     } catch (error) { console.log("Settings not loaded."); }
 }
 
-// --- HELPER: GOOGLE DRIVE IMAGE CONVERTER ---
-function getDriveDirectLink(url) {
-    if (!url || !url.includes('drive.google.com')) return url;
-    const match = url.match(/(?:file\/d\/|id=)([a-zA-Z0-9_-]+)/);
-    return match && match[1] ? `https://drive.google.com/uc?export=view&id=${match[1]}` : url;
-}
-const FALLBACK_IMG = 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=2564&auto=format&fit=crop';
-
-// --- 2. LOAD PORTFOLIO (Reads from the new Portfolio Sheet) ---
+// --- LOAD PORTFOLIO ---
 async function loadPortfolio() {
     const grid = document.getElementById('portfolio-grid');
     if (!grid) return; 
@@ -119,8 +125,6 @@ async function loadPortfolio() {
 
                 results.data.forEach((item, index) => {
                     let imgUrl = getDriveDirectLink(item.image ? item.image.trim() : '') || FALLBACK_IMG;
-                    
-                    // Use 'title' or fallback to 'name' or 'tag'
                     let title = item.title || item.name || 'Project Showcase';
                     let tag = item.tag || item.category || 'Design';
                     
@@ -142,7 +146,7 @@ async function loadPortfolio() {
     } catch (error) { console.log("Portfolio not loaded:", error); }
 }
 
-// --- 3. LOAD PRODUCTS (Reads from Sheet1 of Products Sheet) ---
+// --- LOAD PRODUCTS ---
 async function loadProducts() {
     const grid = document.getElementById('product-grid');
     if (!grid) return; 
@@ -175,10 +179,8 @@ async function loadProducts() {
                 activeProducts.forEach((product, index) => {
                     let selarLink = product['selar link'] ? product['selar link'].trim() : '#';
                     const checkoutLink = selarLink.includes('?') ? selarLink + '&add_to_cart=1' : selarLink + '?add_to_cart=1';
-                    
                     const rawPrice = product['price usd'];
                     const formattedPrice = rawPrice && rawPrice.trim() !== '' ? `$${rawPrice}` : 'Free';
-                    
                     let imgUrl = getDriveDirectLink(product.image ? product.image.trim() : '') || FALLBACK_IMG;
 
                     const card = document.createElement('div');
@@ -208,7 +210,7 @@ async function loadProducts() {
     }
 }
 
-// --- 4. LOAD ACCOUNTS ---
+// --- LOAD ACCOUNTS ---
 async function loadAccounts() {
     const grid = document.getElementById('account-grid');
     if (!grid) return; 
