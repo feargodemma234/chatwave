@@ -1,436 +1,1473 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nexora Studios — Digital Products & Guides</title>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com" rel="stylesheet">
-  
-  <style>
-    /* =========================================
-       1. CSS VARIABLES & RESET
-       ========================================= */
-    :root {
-      --primary: #4f46e5;
-      --primary-hover: #4338ca;
-      --primary-light: #eef2ff;
-      --primary-border: #e0e7ff;
-      --bg-page: #f8fafc;
-      --bg-card: #ffffff;
-      --text-main: #0f172a;
-      --text-muted: #475569;
-      --text-light: #94a3b8;
-      --border-color: #e2e8f0;
-      --radius-lg: 16px;
-      --radius-md: 12px;
-      --radius-sm: 8px;
-      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
-      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
-      --shadow-xl: 0 25px 50px -12px rgba(15, 23, 42, 0.25);
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#ffffff" />
+<title>Nexora Studios — Digital tools &amp; guides built to accelerate your growth</title>
+<meta name="description" content="Nexora Studios builds premium digital tools, templates and guides designed to help you launch, ship and grow faster." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+<style>
+:root{
+  --white:#ffffff;
+  --slate-bg:#f8fafc;
+  --ink:#0f172a;
+  --ink-soft:#334155;
+  --muted:#64748b;
+  --line:#e2e8f0;
+  --line-strong:#cbd5e1;
+  --accent:#4f46e5;
+  --accent-dark:#4338ca;
+  --accent-soft:#eef2ff;
+  --highlight:#fef08a;
+  --radius-lg:20px;
+  --radius-md:16px;
+  --radius-sm:12px;
+  --shadow-card:0 1px 2px rgba(15,23,42,.05);
+  --shadow-lift:0 18px 40px -18px rgba(15,23,42,.28);
+  --shadow-accent:0 10px 24px -12px rgba(79,70,229,.9);
+  --maxw:1120px;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  font-size:16px;
+  line-height:1.55;
+  color:var(--ink);
+  background:var(--slate-bg);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+img{max-width:100%;display:block}
+button{font-family:inherit}
+[hidden]{display:none !important}
+body.no-scroll{overflow:hidden}
+
+.container{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 20px}
+section[id],footer[id]{scroll-margin-top:84px}
+
+/* Header */
+.site-header{
+  position:sticky;
+  top:0;
+  z-index:60;
+  background:rgba(255,255,255,.78);
+  backdrop-filter:blur(14px) saturate(180%);
+  -webkit-backdrop-filter:blur(14px) saturate(180%);
+  border-bottom:1px solid rgba(226,232,240,.9);
+}
+.nav{
+  max-width:var(--maxw);
+  margin:0 auto;
+  padding:13px 20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+}
+.logo{
+  font-weight:800;
+  font-size:1.12rem;
+  letter-spacing:-.03em;
+  color:var(--ink);
+  text-decoration:none;
+  white-space:nowrap;
+}
+.logo .dot{color:var(--accent)}
+.nav-links{display:flex;align-items:center;gap:2px}
+.nav-links a{
+  display:inline-block;
+  padding:8px 12px;
+  border-radius:10px;
+  color:var(--muted);
+  text-decoration:none;
+  font-size:.88rem;
+  font-weight:600;
+  transition:color .2s ease, background-color .2s ease;
+}
+.nav-links a:hover{color:var(--ink);background:var(--slate-bg)}
+.nav-links a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+@media (max-width:520px){
+  .nav{padding:11px 16px}
+  .logo{font-size:1rem}
+  .nav-links a{padding:6px 8px;font-size:.78rem}
+}
+
+/* Hero */
+.hero{
+  position:relative;
+  overflow:hidden;
+  border-bottom:1px solid var(--line);
+  background:
+    radial-gradient(900px 420px at 82% -12%, #e8ecff 0%, rgba(232,236,255,0) 62%),
+    radial-gradient(700px 380px at 6% 0%, #f1f5ff 0%, rgba(241,245,255,0) 58%),
+    linear-gradient(180deg, #ffffff 0%, var(--slate-bg) 100%);
+}
+.hero-inner{
+  max-width:var(--maxw);
+  margin:0 auto;
+  padding:84px 20px 76px;
+  text-align:center;
+}
+.pill{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:7px 14px;
+  border-radius:999px;
+  background:var(--white);
+  border:1px solid var(--line);
+  color:var(--accent);
+  font-size:.78rem;
+  font-weight:700;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  box-shadow:var(--shadow-card);
+  margin-bottom:22px;
+}
+.pill .spark{
+  width:7px;height:7px;border-radius:50%;
+  background:var(--accent);
+  box-shadow:0 0 0 4px rgba(79,70,229,.15);
+}
+.hero h1{
+  margin:0 0 18px;
+  font-size:clamp(2.05rem,5.4vw,3.5rem);
+  line-height:1.06;
+  letter-spacing:-.035em;
+  font-weight:800;
+  color:var(--ink);
+}
+.hero h1 .accent{color:var(--accent)}
+.hero p{
+  max-width:620px;
+  margin:0 auto 32px;
+  color:var(--muted);
+  font-size:clamp(.98rem,2vw,1.1rem);
+  line-height:1.65;
+}
+.hero-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+/* Buttons */
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:12px 20px;
+  border-radius:var(--radius-sm);
+  border:1px solid transparent;
+  font-family:inherit;
+  font-size:.9rem;
+  font-weight:700;
+  line-height:1.2;
+  text-decoration:none;
+  cursor:pointer;
+  white-space:nowrap;
+  transition:background-color .2s ease, border-color .2s ease, box-shadow .2s ease, transform .12s ease, color .2s ease;
+}
+.btn:active{transform:scale(.975)}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.btn-primary{
+  background:var(--accent);
+  color:#fff;
+  box-shadow:var(--shadow-accent);
+}
+.btn-primary:hover{background:var(--accent-dark)}
+.btn-ghost{
+  background:var(--white);
+  color:var(--ink);
+  border-color:var(--line);
+  box-shadow:var(--shadow-card);
+}
+.btn-ghost:hover{background:var(--slate-bg);border-color:var(--line-strong)}
+.btn-lg{padding:14px 26px;font-size:.95rem;border-radius:14px}
+.btn-block{width:100%}
+
+/* Sections */
+.section{padding:66px 0}
+.section-head{text-align:center;margin-bottom:30px}
+.section-head h2{
+  margin:0 0 10px;
+  font-size:clamp(1.5rem,3.4vw,2.05rem);
+  letter-spacing:-.03em;
+  font-weight:800;
+}
+.section-head p{
+  margin:0 auto;
+  max-width:520px;
+  color:var(--muted);
+  font-size:.96rem;
+}
+
+/* Search */
+.search-wrap{
+  position:relative;
+  max-width:560px;
+  margin:0 auto 14px;
+}
+.search-wrap .search-icon{
+  position:absolute;
+  left:16px;
+  top:50%;
+  transform:translateY(-50%);
+  color:#94a3b8;
+  pointer-events:none;
+  display:flex;
+  align-items:center;
+}
+.search-wrap input{
+  width:100%;
+  padding:14px 46px 14px 46px;
+  border-radius:14px;
+  border:1px solid var(--line);
+  background:var(--white);
+  font-family:inherit;
+  font-size:.95rem;
+  color:var(--ink);
+  outline:none;
+  box-shadow:var(--shadow-card);
+  transition:border-color .2s ease, box-shadow .2s ease;
+}
+.search-wrap input::placeholder{color:#94a3b8}
+.search-wrap input:focus{
+  border-color:var(--accent);
+  box-shadow:0 0 0 4px rgba(79,70,229,.12);
+}
+.search-kbd{
+  position:absolute;
+  right:14px;
+  top:50%;
+  transform:translateY(-50%);
+  font-size:.72rem;
+  font-weight:700;
+  color:#94a3b8;
+  background:var(--slate-bg);
+  border:1px solid var(--line);
+  border-radius:6px;
+  padding:2px 6px;
+  pointer-events:none;
+}
+.search-clear{
+  position:absolute;
+  right:10px;
+  top:50%;
+  transform:translateY(-50%);
+  width:30px;height:30px;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  border:none;
+  border-radius:50%;
+  background:var(--slate-bg);
+  color:var(--muted);
+  font-size:1.05rem;
+  line-height:1;
+  cursor:pointer;
+}
+.search-clear:hover{background:var(--line);color:var(--ink)}
+.search-clear.show{display:flex}
+
+.search-meta{
+  text-align:center;
+  min-height:22px;
+  margin-bottom:26px;
+  color:var(--muted);
+  font-size:.84rem;
+}
+.search-meta strong{color:var(--ink);font-weight:700}
+
+/* Grid */
+.grid{
+  display:grid;
+  gap:24px;
+  grid-template-columns:repeat(auto-fill,minmax(258px,1fr));
+}
+
+/* Card */
+.card{
+  display:flex;
+  flex-direction:column;
+  background:var(--white);
+  border:1px solid var(--line);
+  border-radius:var(--radius-lg);
+  overflow:hidden;
+  box-shadow:var(--shadow-card);
+  transition:transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+.card:hover{
+  transform:translateY(-4px);
+  box-shadow:var(--shadow-lift);
+  border-color:var(--line-strong);
+}
+.card-media{
+  position:relative;
+  aspect-ratio:4 / 3;
+  background:var(--accent-soft);
+  overflow:hidden;
+  cursor:pointer;
+}
+.card-media img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:transform .45s cubic-bezier(.2,.7,.3,1);
+}
+.card:hover .card-media img{transform:scale(1.045)}
+.card-media:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+
+.price-badge{
+  position:absolute;
+  top:12px;
+  right:12px;
+  padding:6px 12px;
+  border-radius:999px;
+  background:rgba(255,255,255,.95);
+  backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);
+  color:var(--accent);
+  font-size:.85rem;
+  font-weight:800;
+  letter-spacing:-.01em;
+  border:1px solid rgba(255,255,255,.9);
+  box-shadow:0 6px 16px -6px rgba(15,23,42,.35);
+}
+.card-body{
+  display:flex;
+  flex-direction:column;
+  gap:9px;
+  flex:1;
+  padding:18px 18px 20px;
+}
+.card-title{
+  margin:0;
+  padding:0;
+  border:none;
+  background:none;
+  font-family:inherit;
+  font-size:1.01rem;
+  font-weight:700;
+  letter-spacing:-.012em;
+  line-height:1.35;
+  color:var(--ink);
+  text-align:left;
+  cursor:pointer;
+  transition:color .2s ease;
+}
+.card-title:hover{color:var(--accent)}
+.card-title:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.card-desc{
+  margin:0;
+  flex:1;
+  color:var(--muted);
+  font-size:.87rem;
+  line-height:1.55;
+  display:-webkit-box;
+  -webkit-line-clamp:3;
+  line-clamp:3;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+}
+.card-actions{
+  display:flex;
+  gap:9px;
+  margin-top:6px;
+}
+.card-actions .btn-ghost{padding:11px 14px;font-size:.85rem}
+.card-actions .btn-primary{
+  flex:1;
+  padding:11px 12px;
+  font-size:.85rem;
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+mark.hl{
+  background:var(--highlight);
+  color:var(--ink);
+  padding:0 2px;
+  border-radius:3px;
+}
+
+/* Skeleton */
+.card.skeleton{pointer-events:none}
+.sk-media,
+.sk-line{
+  background:linear-gradient(90deg,#eef2f7 25%,#f9fbfd 37%,#eef2f7 63%);
+  background-size:400% 100%;
+  animation:shimmer 1.4s ease infinite;
+}
+.sk-media{aspect-ratio:4 / 3;width:100%}
+.sk-line{height:12px;border-radius:8px;width:100%}
+.sk-line.short{width:60%}
+.sk-line.tiny{width:42%}
+@keyframes shimmer{
+  0%{background-position:100% 0}
+  100%{background-position:0 0}
+}
+
+/* States */
+.state{
+  text-align:center;
+  padding:64px 20px;
+  color:var(--muted);
+}
+.state-emoji{font-size:2.1rem;line-height:1;margin-bottom:14px}
+.state h3{
+  margin:0 0 8px;
+  color:var(--ink);
+  font-size:1.12rem;
+  font-weight:800;
+  letter-spacing:-.02em;
+}
+.state p{
+  margin:0 auto;
+  max-width:470px;
+  font-size:.92rem;
+  line-height:1.6;
+}
+.state-actions{
+  display:flex;
+  gap:10px;
+  justify-content:center;
+  flex-wrap:wrap;
+  margin-top:24px;
+}
+.state-error{
+  background:var(--white);
+  border:1px solid var(--line);
+  border-radius:var(--radius-lg);
+  box-shadow:var(--shadow-card);
+}
+
+/* Features */
+.features{
+  display:grid;
+  gap:22px;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+}
+.feature{
+  background:var(--white);
+  border:1px solid var(--line);
+  border-radius:var(--radius-lg);
+  padding:26px 24px;
+  box-shadow:var(--shadow-card);
+  transition:transform .22s ease, box-shadow .22s ease;
+}
+.feature:hover{transform:translateY(-3px);box-shadow:var(--shadow-lift)}
+.feature-icon{
+  width:44px;height:44px;
+  display:grid;place-items:center;
+  border-radius:13px;
+  background:var(--accent-soft);
+  color:var(--accent);
+  font-size:1.2rem;
+  margin-bottom:16px;
+}
+.feature h3{
+  margin:0 0 7px;
+  font-size:1rem;
+  font-weight:800;
+  letter-spacing:-.015em;
+}
+.feature p{margin:0;color:var(--muted);font-size:.89rem;line-height:1.6}
+
+/* Footer */
+.site-footer{
+  border-top:1px solid var(--line);
+  background:var(--white);
+  padding:44px 0 40px;
+  margin-top:20px;
+}
+.footer-inner{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:28px;
+  flex-wrap:wrap;
+}
+.footer-brand p{
+  margin:9px 0 0;
+  color:var(--muted);
+  font-size:.87rem;
+  max-width:290px;
+}
+.footer-meta{text-align:right}
+.footer-meta p{
+  margin:0 0 6px;
+  color:var(--muted);
+  font-size:.82rem;
+}
+.footer-meta p:last-child{margin-bottom:0}
+@media (max-width:640px){
+  .footer-inner{flex-direction:column}
+  .footer-meta{text-align:left}
+}
+
+/* Modal */
+.modal-overlay{
+  position:fixed;
+  inset:0;
+  z-index:100;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  background:rgba(15,23,42,.55);
+  backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);
+  overflow-y:auto;
+}
+.modal-overlay.is-open{display:flex;animation:fadeIn .18s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+.modal{
+  position:relative;
+  width:100%;
+  max-width:720px;
+  max-height:calc(100vh - 40px);
+  overflow-y:auto;
+  background:var(--white);
+  border-radius:var(--radius-lg);
+  box-shadow:0 34px 80px -24px rgba(15,23,42,.6);
+  animation:popIn .24s cubic-bezier(.2,.9,.3,1.15);
+  -webkit-overflow-scrolling:touch;
+}
+@keyframes popIn{
+  from{opacity:0;transform:translateY(14px) scale(.97)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+.modal-media{background:var(--accent-soft)}
+.modal-media img{
+  width:100%;
+  aspect-ratio:16 / 9;
+  object-fit:cover;
+}
+.modal-body{padding:24px 24px 26px}
+.modal-price{
+  display:inline-block;
+  padding:6px 13px;
+  border-radius:999px;
+  background:var(--accent-soft);
+  color:var(--accent);
+  font-size:.82rem;
+  font-weight:800;
+  letter-spacing:.01em;
+  margin-bottom:13px;
+}
+.modal-body h2{
+  margin:0 0 14px;
+  font-size:clamp(1.25rem,3.6vw,1.55rem);
+  line-height:1.25;
+  letter-spacing:-.025em;
+  font-weight:800;
+}
+.modal-desc{
+  margin:0 0 24px;
+  white-space:pre-line;
+  color:var(--ink-soft);
+  font-size:.93rem;
+  line-height:1.72;
+  word-break:break-word;
+}
+.modal-close{
+  position:absolute;
+  top:14px;
+  right:14px;
+  z-index:3;
+  width:38px;
+  height:38px;
+  display:grid;
+  place-items:center;
+  border:none;
+  border-radius:50%;
+  background:rgba(255,255,255,.94);
+  color:var(--ink);
+  font-size:1.15rem;
+  line-height:1;
+  cursor:pointer;
+  box-shadow:0 6px 18px -6px rgba(15,23,42,.45);
+  transition:background-color .2s ease, transform .15s ease;
+}
+.modal-close:hover{background:#fff;transform:rotate(90deg)}
+.modal-close:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+@media (max-width:560px){
+  .modal-overlay{padding:12px}
+  .modal{max-height:calc(100vh - 24px);border-radius:18px}
+  .modal-body{padding:20px 18px 22px}
+  .modal-media img{aspect-ratio:4 / 3}
+}
+</style>
+</head>
+
+<body>
+
+<header class="site-header">
+  <nav class="nav" aria-label="Primary">
+    <a href="#top" class="logo">NEXORA<span class="dot">.</span></a>
+    <div class="nav-links">
+      <a href="#catalog">Catalog</a>
+      <a href="#catalog" id="navSearchLink">Search</a>
+      <a href="#why">Why Nexora</a>
+      <a href="#support">Support</a>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="hero-inner">
+      <span class="pill"><span class="spark"></span>Nexora Studios</span>
+      <h1>Digital tools &amp; guides built to <span class="accent">accelerate your growth.</span></h1>
+      <p>Hand-crafted templates, playbooks and systems — built for founders, creators and operators who would rather ship than figure it out from scratch.</p>
+      <div class="hero-actions">
+        <a href="#catalog" class="btn btn-primary btn-lg">Browse the catalog</a>
+        <a href="#why" class="btn btn-ghost btn-lg">Why Nexora</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="catalog" class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>The Catalog</h2>
+        <p>Every product is a ready-to-use asset. Instant delivery, lifetime access, secure checkout via Selar.</p>
+      </div>
+
+      <div class="search-wrap">
+        <span class="search-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m20 20-3.6-3.6"></path>
+          </svg>
+        </span>
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="Search products, descriptions, features…"
+          autocomplete="off"
+          aria-label="Search products"
+        />
+        <span class="search-kbd" id="searchKbd" aria-hidden="true">/</span>
+        <button type="button" class="search-clear" id="searchClear" aria-label="Clear search">&times;</button>
+      </div>
+      <div class="search-meta" id="searchMeta" aria-live="polite"></div>
+
+      <div id="catalogState" class="catalog-state" hidden></div>
+      <div id="grid" class="grid" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="why" class="section" style="padding-top:20px">
+    <div class="container">
+      <div class="section-head">
+        <h2>Why Nexora</h2>
+        <p>Built by operators, not theorists. Everything here has been used, tested and refined in the real world.</p>
+      </div>
+      <div class="features">
+        <article class="feature">
+          <div class="feature-icon">⚡</div>
+          <h3>Instant delivery</h3>
+          <p>Checkout is handled by Selar, so your files unlock the moment payment clears — no waiting, no manual steps.</p>
+        </article>
+        <article class="feature">
+          <div class="feature-icon">🧩</div>
+          <h3>Plug-and-play assets</h3>
+          <p>No fluff, no filler. Each product is a finished system you can drop straight into your workflow today.</p>
+        </article>
+        <article class="feature">
+          <div class="feature-icon">🛡️</div>
+          <h3>Secure checkout</h3>
+          <p>Payments run through Selar's encrypted checkout with cards, transfers and local payment methods supported.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer id="support" class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <div class="logo">NEXORA<span class="dot">.</span></div>
+      <p>Digital tools &amp; guides for people who ship.</p>
+    </div>
+    <div class="footer-meta">
+      <p>Checkout &amp; delivery powered by Selar.</p>
+      <p>&copy; <span id="year">2025</span> Nexora Studios. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="modal-overlay" id="modalOverlay" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button type="button" class="modal-close" id="modalClose" aria-label="Close product details">&times;</button>
+    <div class="modal-media">
+      <img id="modalImg" src="" alt="" referrerpolicy="no-referrer" />
+    </div>
+    <div class="modal-body">
+      <span class="modal-price" id="modalPrice">$0.00</span>
+      <h2 id="modalTitle">Product</h2>
+      <p class="modal-desc" id="modalDesc"></p>
+      <a id="modalCta" class="btn btn-primary btn-lg btn-block" href="#" target="_blank" rel="noopener noreferrer">
+        Proceed to Selar Checkout
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ============================================================
+     1. CONFIGURATION
+     ============================================================ */
+
+  var SHEET_ID = '19W33pFurvp8OHdVYSzcBsH2xjML6p5PStGCZeUblIsM';
+
+  var CSV_ENDPOINTS = [
+  'https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/gviz/tq?tqx=out:csv&headers=1',
+  'https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/gviz/tq?tqx=out:csv',
+  'https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/export?format=csv'
+];
+
+  /* ============================================================
+     2. UTILITIES
+     ============================================================ */
+
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+
+  function escapeHtml(value) {
+    return String(value === null || value === undefined ? '' : value)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+    function escapeRegExp(str) {
+    return String(str).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  }
+
+  function formatPrice(num) {
+    var n = Number(num);
+    if (!isFinite(n) || n < 0) n = 0;
+    return '$' + n.toFixed(2);
+  }
+
+  function makePlaceholder(label, colorA, colorB, textColor) {
+    var svg =
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">' +
+        '<defs>' +
+          '<linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
+            '<stop offset="0" stop-color="' + colorA + '"/>' +
+            '<stop offset="1" stop-color="' + colorB + '"/>' +
+          '</linearGradient>' +
+        '</defs>' +
+        '<rect width="400" height="300" fill="url(#g)"/>' +
+        '<text x="200" y="160" font-family="Helvetica,Arial,sans-serif" ' +
+              'font-size="20" font-weight="700" fill="' + textColor + '" ' +
+              'text-anchor="middle">' + label + '</text>' +
+      '</svg>';
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  }
+
+  var PLACEHOLDER_IMG = makePlaceholder('Nexora Studios', '#e0e7ff', '#c7d2fe', '#4f46e5');
+
+  function highlightText(text, query) {
+    var safe = escapeHtml(text || '');
+    var q = String(query || '').trim();
+    if (!q) return safe;
+
+    var tokens = q.split(/\s+/).filter(Boolean);
+    if (!tokens.length) return safe;
+
+    var pattern = tokens.map(escapeRegExp).join('|');
+    try {
+      var re = new RegExp('(' + pattern + ')', 'gi');
+      return safe.replace(re, '<mark class="hl">$1</mark>');
+    } catch (e) {
+      return safe;
+    }
+  }
+
+  /* ============================================================
+     3. RFC-4180 CSV PARSER
+     ============================================================ */
+
+  function parseCSV(text) {
+    var rows = [];
+    var row = [];
+    var field = '';
+    var inQuotes = false;
+    var i = 0;
+    var len;
+
+    if (typeof text !== 'string') return rows;
+    if (text.charCodeAt(0) === 0xFEFF) text = text.slice(1);
+
+    len = text.length;
+
+    while (i < len) {
+      var ch = text[i];
+
+      if (inQuotes) {
+        if (ch === '"') {
+          if (text[i + 1] === '"') {
+            field += '"';
+            i += 2;
+            continue;
+          }
+          inQuotes = false;
+          i += 1;
+          continue;
+        }
+        field += ch;
+        i += 1;
+        continue;
+      }
+
+      if (ch === '"') {
+        inQuotes = true;
+        i += 1;
+        continue;
+      }
+
+      if (ch === ',') {
+        row.push(field);
+        field = '';
+        i += 1;
+        continue;
+      }
+
+      if (ch === '\r') {
+        if (text[i + 1] === '\n') i += 1;
+        row.push(field);
+        field = '';
+        rows.push(row);
+        row = [];
+        i += 1;
+        continue;
+      }
+
+      if (ch === '\n') {
+        row.push(field);
+        field = '';
+        rows.push(row);
+        row = [];
+        i += 1;
+        continue;
+      }
+
+      field += ch;
+      i += 1;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+    if (field.length > 0 || row.length > 0) {
+      row.push(field);
+      rows.push(row);
     }
 
-    html {
-      scroll-behavior: smooth;
+    return rows;
+  }
+
+  /* ============================================================
+     4. SELAR LINK BUILDER
+     ============================================================ */
+
+  function buildSelarUrl(raw) {
+    var url = String(raw || '').trim();
+    if (!url) return '';
+
+    if (!/^https?:\/\//i.test(url)) {
+      if (/^[\w-]+(\.[\w-]+)+/i.test(url)) {
+        url = 'https://' + url;
+      } else {
+        return '';
+      }
     }
 
-    body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg-page);
-      color: var(--text-main);
-      line-height: 1.5;
-      -webkit-font-smoothing: antialiased;
+    var hashIndex = url.indexOf('#');
+    var base = hashIndex > -1 ? url.slice(0, hashIndex) : url;
+    var hash = hashIndex > -1 ? url.slice(hashIndex) : '';
+
+    if (/[?&]quickcheckout=/i.test(base)) return base + hash;
+
+    var separator = base.indexOf('?') > -1 ? '&' : '?';
+    return base + separator + 'quickcheckout=1' + hash;
+  }
+
+  /* ============================================================
+     5. SHEET -> PRODUCTS
+     ============================================================ */
+
+  function normalizeHeader(h) {
+    return String(h || '')
+      .replace(/^\uFEFF/, '')
+      .trim()
+      .toLowerCase()
+      .replace(/\s+/g, ' ');
+  }
+
+  function findColumn(headers, candidates) {
+    for (var i = 0; i < candidates.length; i++) {
+      var idx = headers.indexOf(candidates[i]);
+      if (idx > -1) return idx;
+    }
+    return -1;
+  }
+
+  function cleanCell(val) {
+    return String(val === undefined || val === null ? '' : val)
+      .replace(/\r\n/g, '\n')
+      .replace(/\r/g, '\n')
+      .trim();
+  }
+
+  function rowsToProducts(rows) {
+    if (!rows || !rows.length) return [];
+
+    var headers = rows[0].map(normalizeHeader);
+
+    var iName  = findColumn(headers, ['name', 'product name', 'title', 'product']);
+    var iPrice = findColumn(headers, ['price usd', 'price', 'usd', 'amount']);
+    var iDesc  = findColumn(headers, ['description', 'desc', 'details']);
+    var iLink  = findColumn(headers, ['selar link', 'selar', 'link', 'checkout link', 'checkout']);
+    var iImage = findColumn(headers, ['image', 'image url', 'img', 'image link', 'cover']);
+
+    if (iName === -1) {
+      throw new Error('The sheet is missing a "name" column in row 1.');
     }
 
-    a {
-      text-decoration: none;
-      color: inherit;
+    var products = [];
+
+    for (var r = 1; r < rows.length; r++) {
+      var row = rows[r] || [];
+
+      var rawName = cleanCell(row[iName]);
+      var description = cleanCell(row[iDesc]);
+      var image = cleanCell(row[iImage]);
+      var selarRaw = cleanCell(row[iLink]);
+      var priceRaw = cleanCell(row[iPrice]);
+
+      var name = rawName;
+      if (!name) {
+        var firstDescLine = description.split('\n')[0].trim();
+        if (firstDescLine) {
+          name = firstDescLine.replace(/^[^\w\d]+/, '').slice(0, 60).trim() || ('Product #' + r);
+        } else if (priceRaw || selarRaw || image) {
+          name = 'Product #' + r;
+        }
+      }
+
+      if (!name) continue;
+
+      var priceNum = parseFloat(priceRaw.replace(/[^0-9.]/g, ''));
+      if (!isFinite(priceNum)) priceNum = 0;
+
+      products.push({
+        id: products.length,
+        row: r + 1,
+        name: name,
+        price: priceNum,
+        description: description,
+        image: image || PLACEHOLDER_IMG,
+        link: buildSelarUrl(selarRaw),
+        rawLink: selarRaw
+      });
     }
 
-    button {
-      font-family: inherit;
-      cursor: pointer;
-      border: none;
-      background: none;
+    return products;
+  }
+
+  /* ============================================================
+     6. STATE
+     ============================================================ */
+
+  var state = {
+    products: [],
+    query: '',
+    status: 'loading'
+  };
+
+  var grid = $('#grid');
+  var catalogState = $('#catalogState');
+  var searchInput = $('#searchInput');
+  var searchClear = $('#searchClear');
+  var searchMeta = $('#searchMeta');
+  var searchKbd = $('#searchKbd');
+  var navSearchLink = $('#navSearchLink');
+  var modalOverlay = $('#modalOverlay');
+  var lastFocused = null;
+
+  /* ============================================================
+     7. FETCHING
+     ============================================================ */
+
+  function fetchCSV() {
+    var attempt = 0;
+
+    function tryNext(lastError) {
+      if (attempt >= CSV_ENDPOINTS.length) {
+        return Promise.reject(lastError || new Error('Unable to reach the product sheet.'));
+      }
+      var url = CSV_ENDPOINTS[attempt++];
+      return fetch(url, {
+        method: 'GET',
+        redirect: 'follow',
+        cache: 'no-store'
+      })
+        .then(function (res) {
+          if (!res.ok) throw new Error('The sheet responded with HTTP ' + res.status + '.');
+          return res.text();
+        })
+        .then(function (text) {
+          if (!text || !text.trim()) throw new Error('The sheet returned an empty response.');
+          if (/^\s*<(!doctype|html)/i.test(text)) {
+            throw new Error('The sheet returned HTML instead of CSV. Set link sharing to "Anyone with the link — Viewer".');
+          }
+          return text;
+        })
+        .catch(function (err) {
+          return tryNext(err);
+        });
     }
 
-    .container {
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 0 20px;
+    return tryNext(null);
+  }
+
+  function loadCatalog() {
+    state.status = 'loading';
+    if (searchMeta) searchMeta.textContent = '';
+    renderSkeletons(8);
+
+    fetchCSV()
+      .then(function (text) {
+        var rows = parseCSV(text);
+        var products = rowsToProducts(rows);
+
+        if (!products.length) {
+          throw new Error('The sheet connected, but no product rows were found. Check that Row 1 has headers and rows 2+ have products.');
+        }
+
+        state.products = products;
+        state.status = 'ready';
+        renderCatalog();
+      })
+      .catch(function (err) {
+        state.status = 'error';
+        renderError(err && err.message ? err.message : 'Something went wrong while loading the catalog.');
+      });
+  }
+
+  /* ============================================================
+     8. RENDERING
+     ============================================================ */
+
+  function renderSkeletons(count) {
+    catalogState.hidden = true;
+    catalogState.innerHTML = '';
+    grid.hidden = false;
+
+    var html = '';
+    for (var i = 0; i < count; i++) {
+      html +=
+        '<div class="card skeleton" aria-hidden="true">' +
+          '<div class="sk-media"></div>' +
+          '<div class="card-body">' +
+            '<div class="sk-line short"></div>' +
+            '<div class="sk-line"></div>' +
+            '<div class="sk-line"></div>' +
+            '<div class="sk-line tiny" style="margin-top:auto"></div>' +
+          '</div>' +
+        '</div>';
+    }
+    grid.innerHTML = html;
+  }
+
+  function cardHTML(p, query) {
+    var price = formatPrice(p.price);
+    var href = p.link || '#';
+    var img = p.image || PLACEHOLDER_IMG;
+    var titleHtml = highlightText(p.name, query);
+    var descRaw = p.description || 'No description provided for this product.';
+    var descHtml = highlightText(descRaw, query);
+
+    var safeNameAttr = escapeHtml(p.name);
+    var safeImg = escapeHtml(img);
+    var safeHref = escapeHtml(href);
+    var placeholderAttr = escapeHtml(PLACEHOLDER_IMG);
+
+    return '' +
+      '<article class="card" data-id="' + p.id + '">' +
+        '<div class="card-media" data-action="details" data-id="' + p.id + '" ' +
+             'role="button" tabindex="0" aria-label="View details for ' + safeNameAttr + '">' +
+          '<img src="' + safeImg + '" alt="' + safeNameAttr + '" loading="lazy" decoding="async" ' +
+               'referrerpolicy="no-referrer" ' +
+               'onerror="this.onerror=null;this.src=\'' + placeholderAttr + '\'">' +
+          '<span class="price-badge">' + price + '</span>' +
+        '</div>' +
+        '<div class="card-body">' +
+          '<button type="button" class="card-title" data-action="details" data-id="' + p.id + '">' +
+            titleHtml +
+          '</button>' +
+          '<p class="card-desc">' + descHtml + '</p>' +
+          '<div class="card-actions">' +
+            '<button type="button" class="btn btn-ghost" data-action="details" data-id="' + p.id + '">Details</button>' +
+            '<a class="btn btn-primary" href="' + safeHref + '" target="_blank" rel="noopener noreferrer">' +
+              'Buy Now &bull; ' + price +
+            '</a>' +
+          '</div>' +
+        '</div>' +
+      '</article>';
+  }
+
+  function getFilteredProducts() {
+    var q = state.query.trim().toLowerCase();
+    if (!q) return state.products;
+
+    var tokens = q.split(/\s+/).filter(Boolean);
+
+    return state.products.filter(function (p) {
+      var haystack = (p.name + ' ' + p.description).toLowerCase();
+      for (var i = 0; i < tokens.length; i++) {
+        if (haystack.indexOf(tokens[i]) === -1) return false;
+      }
+      return true;
+    });
+  }
+
+  function renderCatalog() {
+    if (state.status !== 'ready') return;
+
+    var list = getFilteredProducts();
+    var total = state.products.length;
+    var q = state.query.trim();
+
+    if (searchMeta) {
+      if (!q) {
+        searchMeta.innerHTML = 'Showing <strong>' + total + '</strong> product' + (total === 1 ? '' : 's');
+      } else {
+        searchMeta.innerHTML =
+          'Showing <strong>' + list.length + '</strong> of <strong>' + total + '</strong> product' +
+          (total === 1 ? '' : 's') +
+          ' for &ldquo;' + escapeHtml(q) + '&rdquo;';
+      }
     }
 
-    /* =========================================
-       2. NAVIGATION HEADER
-       ========================================= */
-    .navbar {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border-color);
+    if (!list.length) {
+      grid.hidden = true;
+      grid.innerHTML = '';
+      catalogState.hidden = false;
+      catalogState.innerHTML =
+        '<div class="state">' +
+          '<div class="state-emoji">🔍</div>' +
+          '<h3>No products match your search</h3>' +
+          '<p>Nothing found for &ldquo;' + escapeHtml(q) + '&rdquo;. Try a different keyword or clear the search.</p>' +
+          '<div class="state-actions">' +
+            '<button type="button" class="btn btn-primary" id="emptyResetBtn">Clear search</button>' +
+          '</div>' +
+        '</div>';
+
+      var resetBtn = $('#emptyResetBtn');
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function () {
+          clearSearch();
+        });
+      }
+      return;
     }
 
-    .nav-inner {
-      height: 68px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+    catalogState.hidden = true;
+    catalogState.innerHTML = '';
+    grid.hidden = false;
+    grid.innerHTML = list.map(function (p) { return cardHTML(p, q); }).join('');
+  }
+
+  function renderError(message) {
+    if (searchMeta) searchMeta.textContent = '';
+    grid.hidden = true;
+    grid.innerHTML = '';
+    catalogState.hidden = false;
+    catalogState.innerHTML =
+      '<div class="state state-error">' +
+        '<div class="state-emoji">📡</div>' +
+        '<h3>We couldn&rsquo;t load the catalog</h3>' +
+        '<p>' + escapeHtml(message) + '</p>' +
+        '<div class="state-actions">' +
+          '<button type="button" class="btn btn-primary" id="retryBtn">Try again</button>' +
+          '<button type="button" class="btn btn-ghost" id="demoBtn">Load sample products</button>' +
+        '</div>' +
+      '</div>';
+
+    var retryBtn = $('#retryBtn');
+    var demoBtn = $('#demoBtn');
+    if (retryBtn) retryBtn.addEventListener('click', loadCatalog);
+    if (demoBtn) demoBtn.addEventListener('click', loadDemoProducts);
+  }
+
+  function loadDemoProducts() {
+    state.products = [
+      {
+        id: 0,
+        name: 'The Launch Playbook',
+        price: 11.99,
+        description:
+          'A 60-page field guide for shipping your first digital product in 14 days.\n\n' +
+          '🚀 Positioning frameworks that cut through the noise\n' +
+          '🧭 Week-by-week launch calendar with checklists\n' +
+          '💬 25 plug-and-play email and DM templates\n' +
+          '📊 Metrics dashboard to track what actually matters',
+        image: makePlaceholder('The Launch Playbook', '#4f46e5', '#7c3aed', '#ffffff'),
+        link: buildSelarUrl('https://selar.com'),
+        rawLink: 'https://selar.com'
+      },
+      {
+        id: 1,
+        name: 'Notion Content Engine',
+        price: 7.99,
+        description:
+          'The complete Notion workspace for planning, producing and repurposing content.\n\n' +
+          '🗂️ Editorial calendar with status automations\n' +
+          '✍️ 40+ headline and hook formulas\n' +
+          '♻️ Repurposing pipeline for every platform\n' +
+          '📈 Weekly analytics review template',
+        image: makePlaceholder('Notion Content Engine', '#0ea5e9', '#6366f1', '#ffffff'),
+        link: buildSelarUrl('https://selar.com'),
+        rawLink: 'https://selar.com'
+      },
+      {
+        id: 2,
+        name: 'Pricing Psychology Cheat Sheet',
+        price: 3.99,
+        description:
+          'One page. Nine pricing levers. Use it before you set your next price.\n\n' +
+          '💡 Anchoring, decoy and bundle tactics explained\n' +
+          '🧮 Worked examples for digital products\n' +
+          '⚖️ Ethical guardrails so you never feel pushy',
+        image: makePlaceholder('Pricing Cheat Sheet', '#f59e0b', '#ef4444', '#ffffff'),
+        link: buildSelarUrl('https://selar.com'),
+        rawLink: 'https://selar.com'
+      },
+      {
+        id: 3,
+        name: 'The Solo Operator OS',
+        price: 14.99,
+        description:
+          'The full operating system for running a one-person business.\n\n' +
+          '🗓️ Daily, weekly and quarterly operating rhythms\n' +
+          '🧰 The exact tool stack (and what to skip)\n' +
+          '📋 SOP library for admin, sales and delivery\n' +
+          '🔁 Automation blueprints you can copy',
+        image: makePlaceholder('Solo Operator OS', '#10b981', '#0ea5e9', '#ffffff'),
+        link: buildSelarUrl('https://selar.com'),
+        rawLink: 'https://selar.com'
+      }
+    ];
+
+    state.status = 'ready';
+    clearSearch(false);
+    renderCatalog();
+  }
+
+  /* ============================================================
+     9. SEARCH
+     ============================================================ */
+
+  function clearSearch(focus) {
+    state.query = '';
+    if (searchInput) searchInput.value = '';
+    if (searchClear) searchClear.classList.remove('show');
+    if (searchKbd) searchKbd.style.display = '';
+    if (searchInput && focus !== false) searchInput.focus();
+    if (state.status === 'ready') renderCatalog();
+  }
+
+  var searchTimer = null;
+
+  if (searchInput) {
+    searchInput.addEventListener('input', function () {
+      var value = searchInput.value;
+      if (searchClear) searchClear.classList.toggle('show', value.length > 0);
+      if (searchKbd) searchKbd.style.display = value.length > 0 ? 'none' : '';
+
+      window.clearTimeout(searchTimer);
+      searchTimer = window.setTimeout(function () {
+        state.query = value;
+        if (state.status === 'ready') renderCatalog();
+      }, 90);
+    });
+  }
+
+  if (searchClear) {
+    searchClear.addEventListener('click', function () {
+      clearSearch(true);
+    });
+  }
+
+  document.addEventListener('keydown', function (e) {
+    var tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+    var isTyping = tag === 'input' || tag === 'textarea' || (e.target && e.target.isContentEditable);
+
+    if (e.key === '/' && !isTyping && !modalOverlay.classList.contains('is-open')) {
+      e.preventDefault();
+      if (searchInput) {
+        searchInput.focus();
+        searchInput.select();
+      }
+    }
+  });
+
+  if (navSearchLink) {
+    navSearchLink.addEventListener('click', function () {
+      window.setTimeout(function () {
+        if (searchInput) searchInput.focus();
+      }, 350);
+    });
+  }
+
+  /* ============================================================
+     10. MODAL
+     ============================================================ */
+
+  var modalImg = $('#modalImg');
+  var modalTitle = $('#modalTitle');
+  var modalPrice = $('#modalPrice');
+  var modalDesc = $('#modalDesc');
+  var modalCta = $('#modalCta');
+  var modalClose = $('#modalClose');
+
+  function openModal(id) {
+    var product = null;
+    for (var i = 0; i < state.products.length; i++) {
+      if (state.products[i].id === id) { product = state.products[i]; break; }
+    }
+    if (!product) return;
+
+    modalImg.src = product.image || PLACEHOLDER_IMG;
+    modalImg.alt = product.name;
+    modalImg.onerror = function () {
+      this.onerror = null;
+      this.src = PLACEHOLDER_IMG;
+    };
+
+    modalTitle.textContent = product.name;
+    modalPrice.textContent = formatPrice(product.price);
+    modalDesc.textContent = product.description || 'No description provided for this product.';
+
+    if (product.link) {
+      modalCta.href = product.link;
+      modalCta.style.display = '';
+    } else {
+      modalCta.style.display = 'none';
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 800;
-      font-size: 1.15rem;
-      letter-spacing: -0.02em;
+    lastFocused = document.activeElement;
+    modalOverlay.classList.add('is-open');
+    modalOverlay.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('no-scroll');
+
+    window.setTimeout(function () {
+      if (modalClose) modalClose.focus();
+    }, 40);
+  }
+
+  function closeModal() {
+    if (!modalOverlay.classList.contains('is-open')) return;
+    modalOverlay.classList.remove('is-open');
+    modalOverlay.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('no-scroll');    if (lastFocused && typeof lastFocused.focus === 'function') {
+      lastFocused.focus();
+    }
+    lastFocused = null;
+  }
+
+  modalOverlay.addEventListener('mousedown', function (e) {
+    if (e.target === modalOverlay) closeModal();
+  });
+
+  if (modalClose) modalClose.addEventListener('click', closeModal);
+
+  document.addEventListener('keydown', function (e) {
+    if (!modalOverlay.classList.contains('is-open')) return;
+
+    if (e.key === 'Escape' || e.key === 'Esc') {
+      e.preventDefault();
+      closeModal();
+      return;
     }
 
-    .brand-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
-      background: var(--primary);
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.95rem;
-      box-shadow: 0 4px 10px rgba(79, 70, 229, 0.25);
-    }
+    if (e.key === 'Tab') {
+      var focusable = $$('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])', modalOverlay)
+        .filter(function (el) { return el.offsetParent !== null; });
 
-    .brand-dot {
-      color: var(--primary);
-    }
+      if (!focusable.length) return;
 
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-    }
+      var first = focusable[0];
+      var last = focusable[focusable.length - 1];
 
-    .nav-link {
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      transition: color 0.2s;
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
     }
+  });
 
-    .nav-link:hover {
-      color: var(--primary);
-    }
+  /* ============================================================
+     11. GRID DELEGATION
+     ============================================================ */
 
-    .nav-cta {
-      background: var(--text-main);
-      color: #fff;
-      font-size: 0.85rem;
-      font-weight: 600;
-      padding: 9px 16px;
-      border-radius: var(--radius-sm);
-      transition: background 0.2s;
-    }
+  grid.addEventListener('click', function (e) {
+    var trigger = e.target.closest ? e.target.closest('[data-action="details"]') : null;
+    if (!trigger) return;
+    var id = parseInt(trigger.getAttribute('data-id'), 10);
+    if (!isNaN(id)) openModal(id);
+  });
 
-    .nav-cta:hover {
-      background: #1e293b;
-    }
+  grid.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar') return;
+    var trigger = e.target.closest ? e.target.closest('[data-action="details"]') : null;
+    if (!trigger) return;
+    if (trigger.tagName === 'BUTTON') return;
+    e.preventDefault();
+    var id = parseInt(trigger.getAttribute('data-id'), 10);
+    if (!isNaN(id)) openModal(id);
+  });
 
-    /* =========================================
-       3. HERO SECTION
-       ========================================= */
-    .hero {
-      background: #ffffff;
-      border-bottom: 1px solid var(--border-color);
-      padding: 64px 0 72px;
-    }
+  /* ============================================================
+     12. BOOT
+     ============================================================ */
 
-    .hero-content {
-      max-width: 680px;
-    }
+  function init() {
+    var yearEl = $('#year');
+    if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+    loadCatalog();
+  }
 
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: var(--primary-light);
-      border: 1px solid var(--primary-border);
-      color: var(--primary);
-      font-size: 0.78rem;
-      font-weight: 700;
-      margin-bottom: 22px;
-    }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
 
-    .pulse-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--primary);
-      animation: pulse 2s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(0.85); }
-    }
-
-    .hero h1 {
-      font-size: clamp(2.1rem, 5vw, 3.25rem);
-      font-weight: 800;
-      line-height: 1.12;
-      letter-spacing: -0.03em;
-      color: var(--text-main);
-    }
-
-    .hero h1 span {
-      color: var(--primary);
-    }
-
-    .hero p {
-      margin-top: 18px;
-      font-size: 1.05rem;
-      color: var(--text-muted);
-      max-width: 560px;
-      line-height: 1.65;
-    }
-
-    .hero-actions {
-      margin-top: 30px;
-    }
-
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--primary);
-      color: #ffffff;
-      font-weight: 700;
-      font-size: 0.95rem;
-      padding: 14px 28px;
-      border-radius: var(--radius-md);
-      box-shadow: 0 8px 20px -4px rgba(79, 70, 229, 0.35);
-      transition: all 0.2s ease;
-    }
-
-    .btn-primary:hover {
-      background: var(--primary-hover);
-      transform: translateY(-1px);
-    }
-
-    /* =========================================
-       4. CATALOG HEADER & SEARCH
-       ========================================= */
-    .catalog-section {
-      padding: 60px 0 80px;
-    }
-
-    .catalog-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 36px;
-    }
-
-    .catalog-title {
-      font-size: 1.75rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    .catalog-subtitle {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      margin-top: 4px;
-    }
-
-    .search-wrapper {
-      position: relative;
-      width: 100%;
-      max-width: 300px;
-    }
-
-    .search-input {
-      width: 100%;
-      padding: 11px 14px 11px 38px;
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
-      background: #ffffff;
-      font-family: inherit;
-      font-size: 0.9rem;
-      color: var(--text-main);
-      outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-
-    .search-input:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
-    }
-
-    .search-icon {
-      position: absolute;
-      left: 13px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 16px;
-      height: 16px;
-      color: var(--text-light);
-      pointer-events: none;
-    }
-
-    /* =========================================
-       5. PRODUCT GRID & CARDS
-       ========================================= */
-    .product-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-      gap: 28px;
-    }
-
-    .product-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.22s ease, box-shadow 0.22s ease;
-    }
-
-    .product-card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-md);
-    }
-
-    .card-image-wrap {
-      position: relative;
-      aspect-ratio: 4 / 3;
-      background: #f1f5f9;
-      overflow: hidden;
-      cursor: pointer;
-    }
-
-    .card-image {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.35s ease;
-    }
-
-    .product-card:hover .card-image {
-      transform: scale(1.04);
-    }
-
-    .price-badge {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(4px);
-      color: var(--text-main);
-      font-weight: 800;
-      font-size: 0.85rem;
-      padding: 5px 11px;
-      border-radius: var(--radius-sm);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-    }
-
-    .card-body {
-      padding: 20px 20px 12px;
-    }
-
-    .card-title {
-      font-size: 1.12rem;
-      font-weight: 800;
-      color: var(--text-main);
-      text-transform: capitalize;
-      line-height: 1.35;
-      cursor: pointer;
-    }
-
-    .card-title:hover {
-      color: var(--primary);
-    }
-
-    .card-desc {
-      margin-top: 8px;
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      line-height: 1.55;
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .card-footer {
-      padding: 12px 20px 20px;
-      display: flex;
-      gap: 10px;
-    }
-
-    .btn-details {
-      padding: 11px 14px;
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-sm);
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      transition: background 0.2s, color 0.2s;
-    }
-
-    .btn-details:hover {
-      background: #f1f5f9;
-      color: var(--text-main);
-    }
-
-    .btn-buy {
-      flex: 1;
-      text-align: center;
-      background: var(--primary);
-      color: #ffffff;
-      font-size: 0.88rem;
-      font-weight: 700;
-      padding: 11px 16px;
-      border-radius: var(--radius-sm);
-      transition: background 0.2s;
-    }
-
-    .btn-buy:hover {
-      background: var(--primary-hover);
-    }
-
-    /* =========================================
-       6. LOADING SKELETON & STATUS MESSAGES
-       ========================================= */
-    .skeleton-card {
-      background: #fff;
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-lg);
-      padding: 16px;
-    }
-
-    .skeleton-box {
-      background: #e2e8f0;
-      border-radius: var(--radius-sm);
-      animation: shimmer 1.5s infinite ease-in-out;
-    }
-
-    @keyframes shimmer {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.45; }
-    }
-
+</body>
+</html>
